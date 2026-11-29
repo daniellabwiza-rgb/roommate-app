@@ -88,10 +88,10 @@ if "profile_inputs" not in st.session_state:
 # ============================================================================
 st.markdown("""
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap');
 
-    html, body, [class*="css"] {
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    html, body, [class*="css"], h1, h2, h3, h4, p, button, input, select {
+        font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
         color: #1e293b;
     }
 
@@ -671,21 +671,21 @@ def login_as_student(user_id_str, display_name=""):
     st.session_state.active_nav = "Overview"
 
 # ============================================================================
-# 6. PUBLIC LANDING HOME PAGE & AUTH VIEWS (WHEN NOT LOGGED IN)
+# 6. PUBLIC LANDING HOME PAGE & USER ID SIGN-IN (WHEN NOT LOGGED IN)
 # ============================================================================
 if st.session_state.current_user_id is None:
-    # Top Navbar matching React Home Page
-    nav_c1, nav_c2, nav_c3, nav_c4 = st.columns([3.8, 1.2, 1.1, 1.3])
+    # Top Navbar matching React Home Page Screenshot
+    nav_c1, nav_c2, nav_c3, nav_c4 = st.columns([4.2, 0.9, 1.0, 1.2])
     with nav_c1:
         st.markdown(f"""
-        <div style="display:flex; align-items:center; gap:28px; padding-top:4px;">
+        <div style="display:flex; align-items:center; gap:32px; padding-top:4px;">
             <div style="display:flex; align-items:center; gap:10px;">
-                <div style="width:34px; height:34px; background:#7c3aed; border-radius:10px; display:flex; align-items:center; justify-content:center;">
+                <div style="width:36px; height:36px; background:#7c3aed; border-radius:10px; display:flex; align-items:center; justify-content:center;">
                     {ICONS['logo']}
                 </div>
                 <span style="font-size:1.25rem; font-weight:800; color:#0f172a; letter-spacing:-0.02em;">RoomMatch</span>
             </div>
-            <div style="display:flex; align-items:center; gap:20px; font-size:0.86rem; font-weight:500; color:#475569;">
+            <div style="display:flex; align-items:center; gap:24px; font-size:0.88rem; font-weight:500; color:#475569;">
                 <a href="#how-it-works" style="text-decoration:none; color:#475569;">How it works</a>
                 <a href="#features" style="text-decoration:none; color:#475569;">Features</a>
                 <a href="#privacy" style="text-decoration:none; color:#475569;">Privacy</a>
@@ -702,51 +702,67 @@ if st.session_state.current_user_id is None:
             st.session_state.view = "login"
             st.rerun()
     with nav_c4:
+        st.markdown("""
+        <style>
+            div[data-testid="column"]:nth-of-type(4) div.stButton > button {
+                background-color: #0f172a !important;
+                color: #ffffff !important;
+                border: none !important;
+                border-radius: 14px !important;
+                box-shadow: none !important;
+            }
+            div[data-testid="column"]:nth-of-type(4) div.stButton > button:hover {
+                background-color: #1e293b !important;
+            }
+        </style>
+        """, unsafe_allow_html=True)
         if st.button("Get started", key="top_getstarted_btn", type="primary", use_container_width=True):
-            st.session_state.view = "register"
+            st.session_state.view = "login"
             st.rerun()
 
-    st.markdown("<hr style='border:none; border-top:1px solid #f1f5f9; margin: 12px 0 28px 0;'>", unsafe_allow_html=True)
+    st.markdown("<hr style='border:none; border-top:1px solid #f1f5f9; margin: 12px 0 32px 0;'>", unsafe_allow_html=True)
 
     # ---------------- HOME PAGE VIEW ----------------
     if st.session_state.view == "home":
         hero_left, hero_right = st.columns([1.05, 1.0], gap="large")
         with hero_left:
             st.markdown("""
-            <div style="padding-top: 18px;">
-                <h1 style="font-size: 3.1rem; font-weight: 900; color: #0f172a; line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 20px;">
+            <div style="padding-top: 22px;">
+                <h1 style="font-size: 3.35rem; font-weight: 800; color: #0f172a; line-height: 1.08; letter-spacing: -0.035em; margin-bottom: 22px;">
                     Find a roommate whose routine fits yours.
                 </h1>
-                <p style="font-size: 1.05rem; color: #475569; line-height: 1.65; margin-bottom: 28px;">
+                <p style="font-size: 1.05rem; color: #475569; line-height: 1.65; margin-bottom: 30px; max-width: 500px;">
                     RoomMatch compares sleep schedules, cleanliness habits, study routines, and accommodation preferences to find your ideal university roommate.
                 </p>
             </div>
             """, unsafe_allow_html=True)
 
-            cta1, cta2 = st.columns([1.2, 1.0])
+            cta1, cta2, _ = st.columns([1.45, 1.15, 0.3])
             with cta1:
-                if st.button("Create student account", key="hero_create_btn", type="primary", use_container_width=True):
-                    st.session_state.view = "register"
-                    st.rerun()
-            with cta2:
-                if st.button("Sign in with Student ID", key="hero_signin_btn", type="secondary", use_container_width=True):
+                if st.button("Sign in with User ID", key="hero_create_btn", type="primary", use_container_width=True):
                     st.session_state.view = "login"
                     st.rerun()
+            with cta2:
+                st.markdown("""
+                <a href="#how-it-works" style="display:flex; align-items:center; justify-content:center; height:46px; background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-radius:14px; font-weight:700; font-size:0.88rem; text-decoration:none;">
+                    See how it works
+                </a>
+                """, unsafe_allow_html=True)
 
         with hero_right:
             st.markdown("""
-            <div style="background:#ffffff; padding:12px; border-radius:26px; border:1px solid #f1f5f9; box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12);">
+            <div style="background:#ffffff; padding:14px; border-radius:28px; border:1px solid #f1f5f9; box-shadow: 0 22px 45px -15px rgba(15, 23, 42, 0.12);">
                 <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80"
                      alt="Students studying together"
-                     style="width:100%; height:340px; object-fit:cover; border-radius:18px; display:block;" />
+                     style="width:100%; height:350px; object-fit:cover; border-radius:20px; display:block;" />
             </div>
             """, unsafe_allow_html=True)
 
         # Smart Compatibility Matching Section
         st.markdown("""
-        <div id="features" style="margin-top: 64px; padding: 48px 24px; background-color: #f8fafc; border-radius: 28px;">
+        <div id="features" style="margin-top: 68px; padding: 52px 24px; background-color: #f8fafc; border-radius: 28px;">
             <div style="text-align: center; margin-bottom: 36px;">
-                <h2 style="font-size: 1.95rem; font-weight: 800; color: #0f172a; margin-bottom: 8px;">Smart Compatibility Matching</h2>
+                <h2 style="font-size: 2.05rem; font-weight: 800; color: #0f172a; letter-spacing: -0.025em; margin-bottom: 8px;">Smart Compatibility Matching</h2>
                 <p style="font-size: 0.95rem; color: #64748b; margin: 0;">Designed around actual daily lifestyle habits rather than random guessing.</p>
             </div>
         """, unsafe_allow_html=True)
@@ -788,7 +804,7 @@ if st.session_state.current_user_id is None:
         # How RoomMatch Works Section
         st.markdown("""
         <div id="how-it-works" style="margin-top: 56px; padding: 20px 10px;">
-            <h2 style="text-align:center; font-size:1.95rem; font-weight:800; color:#0f172a; margin-bottom:36px;">How RoomMatch Works</h2>
+            <h2 style="text-align:center; font-size:2.05rem; font-weight:800; color:#0f172a; letter-spacing: -0.025em; margin-bottom:36px;">How RoomMatch Works</h2>
         </div>
         """, unsafe_allow_html=True)
 
@@ -797,16 +813,16 @@ if st.session_state.current_user_id is None:
             st.markdown("""
             <div style="background:#ffffff; padding:28px; border-radius:20px; border:1px solid #f1f5f9; box-shadow:0 2px 8px rgba(15,23,42,0.03); text-align:center;">
                 <div style="width:44px; height:44px; border-radius:9999px; background:#0f172a; color:#ffffff; font-weight:800; display:flex; align-items:center; justify-content:center; margin:0 auto 16px auto;">1</div>
-                <h3 style="font-size:1.05rem; font-weight:800; color:#0f172a; margin-bottom:8px;">Create Your Account</h3>
-                <p style="font-size:0.85rem; color:#64748b; line-height:1.55; margin:0;">Register or sign in with your Student ID to join your university network.</p>
+                <h3 style="font-size:1.05rem; font-weight:800; color:#0f172a; margin-bottom:8px;">Enter Your User ID</h3>
+                <p style="font-size:0.85rem; color:#64748b; line-height:1.55; margin:0;">Sign in using your dataset User ID—no password or extra registration required.</p>
             </div>
             """, unsafe_allow_html=True)
         with s2:
             st.markdown("""
             <div style="background:#ffffff; padding:28px; border-radius:20px; border:1px solid #f1f5f9; box-shadow:0 2px 8px rgba(15,23,42,0.03); text-align:center;">
                 <div style="width:44px; height:44px; border-radius:9999px; background:#7c3aed; color:#ffffff; font-weight:800; display:flex; align-items:center; justify-content:center; margin:0 auto 16px auto;">2</div>
-                <h3 style="font-size:1.05rem; font-weight:800; color:#0f172a; margin-bottom:8px;">Complete Lifestyle Questionnaire</h3>
-                <p style="font-size:0.85rem; color:#64748b; line-height:1.55; margin:0;">Answer key questions about your sleep, study habits, tidiness, and budget.</p>
+                <h3 style="font-size:1.05rem; font-weight:800; color:#0f172a; margin-bottom:8px;">Review Lifestyle Preferences</h3>
+                <p style="font-size:0.85rem; color:#64748b; line-height:1.55; margin:0;">Your saved habits load automatically and can be adjusted anytime to update matches.</p>
             </div>
             """, unsafe_allow_html=True)
         with s3:
@@ -814,7 +830,7 @@ if st.session_state.current_user_id is None:
             <div style="background:#ffffff; padding:28px; border-radius:20px; border:1px solid #f1f5f9; box-shadow:0 2px 8px rgba(15,23,42,0.03); text-align:center;">
                 <div style="width:44px; height:44px; border-radius:9999px; background:#0f172a; color:#ffffff; font-weight:800; display:flex; align-items:center; justify-content:center; margin:0 auto 16px auto;">3</div>
                 <h3 style="font-size:1.05rem; font-weight:800; color:#0f172a; margin-bottom:8px;">Connect & Chat Safely</h3>
-                <p style="font-size:0.85rem; color:#64748b; line-height:1.55; margin:0;">Send conversation requests to compatible matches and chat once they accept.</p>
+                <p style="font-size:0.85rem; color:#64748b; line-height:1.55; margin:0;">Send conversation requests to compatible matches; when they sign in with their User ID, they can accept and reply.</p>
             </div>
             """, unsafe_allow_html=True)
 
@@ -834,78 +850,37 @@ if st.session_state.current_user_id is None:
         </div>
         """, unsafe_allow_html=True)
 
-    # ---------------- SIGN IN VIEW ----------------
-    elif st.session_state.view == "login":
-        _, login_col, _ = st.columns([1, 1.4, 1])
+    # ---------------- USER ID ONLY SIGN IN VIEW ----------------
+    elif st.session_state.view in ["login", "register"]:
+        _, login_col, _ = st.columns([1, 1.35, 1])
         with login_col:
             with st.container(border=True):
                 st.markdown("""
-                <h2 style="font-size:1.6rem; font-weight:800; color:#0f172a; margin-bottom:4px;">Welcome back</h2>
-                <p style="font-size:0.84rem; color:#64748b; margin-bottom:18px;">
-                    Sign in using any Student / User ID (including a matched student's ID to accept incoming requests).
+                <span style="font-size:0.7rem; font-weight:800; color:#7c3aed; letter-spacing:0.08em; text-transform:uppercase;">STUDENT ACCESS</span>
+                <h2 style="font-size:1.65rem; font-weight:800; color:#0f172a; margin:4px 0 6px 0;">Sign in with your User ID</h2>
+                <p style="font-size:0.84rem; color:#64748b; margin-bottom:16px; line-height:1.5;">
+                    Enter your Student User ID from the dataset—no password needed. To respond to a request sent to a matched student, simply enter that student's User ID here.
                 </p>
                 """, unsafe_allow_html=True)
 
-                sample_ids = df_students['user_id'].astype(str).head(6).tolist()
-                st.caption(f"Sample Student IDs in dataset: {', '.join(sample_ids)}")
+                all_dataset_ids = df_students['user_id'].astype(str).tolist()
+                sample_ids = all_dataset_ids[:6]
+                st.caption(f"Example User IDs in dataset: {', '.join(sample_ids)}")
 
-                with st.form("signin_form"):
-                    login_uid = st.text_input("Student / User ID", placeholder="e.g. 1 or 1042")
-                    login_pwd = st.text_input("Password", type="password", placeholder="Enter password (or leave blank for dataset IDs)")
-                    submitted_login = st.form_submit_button("Sign in", type="primary", use_container_width=True)
+                with st.form("userid_signin_form"):
+                    login_uid = st.text_input("Student User ID", placeholder=f"e.g. {sample_ids[0] if sample_ids else '101'}")
+                    submitted_login = st.form_submit_button("Continue to Workspace", type="primary", use_container_width=True)
 
                     if submitted_login:
                         clean_uid = login_uid.strip()
                         if not clean_uid:
-                            st.error("Please enter a Student / User ID.")
+                            st.error("Please enter a Student User ID.")
                         else:
-                            acc = shared_store["accounts"].get(clean_uid)
-                            if acc and acc.get("password") and login_pwd != acc["password"]:
-                                st.error("Incorrect password for this Student ID.")
-                            else:
-                                login_as_student(clean_uid)
-                                st.rerun()
-
-                if st.button("New to RoomMatch? Create an account", key="switch_to_reg", type="secondary", use_container_width=True):
-                    st.session_state.view = "register"
-                    st.rerun()
-
-    # ---------------- CREATE STUDENT ACCOUNT VIEW ----------------
-    elif st.session_state.view == "register":
-        _, reg_col, _ = st.columns([1, 1.5, 1])
-        with reg_col:
-            with st.container(border=True):
-                st.markdown("""
-                <h2 style="font-size:1.6rem; font-weight:800; color:#0f172a; margin-bottom:4px;">Create your student account</h2>
-                <p style="font-size:0.84rem; color:#64748b; margin-bottom:18px;">
-                    Choose a Student ID and name so potential roommates can identify you when you connect.
-                </p>
-                """, unsafe_allow_html=True)
-
-                with st.form("register_form"):
-                    reg_uid = st.text_input("Student / User ID", placeholder="e.g. 5001")
-                    reg_name = st.text_input("Full name (optional)", placeholder="e.g. Daniella Bwiza")
-                    reg_pwd = st.text_input("Password", type="password", placeholder="Create a password")
-                    reg_confirm = st.text_input("Confirm password", type="password", placeholder="Repeat password")
-                    submitted_reg = st.form_submit_button("Create account", type="primary", use_container_width=True)
-
-                    if submitted_reg:
-                        clean_uid = reg_uid.strip()
-                        if not clean_uid:
-                            st.error("Please enter a Student / User ID.")
-                        elif reg_pwd != reg_confirm:
-                            st.error("Passwords do not match.")
-                        else:
-                            shared_store["accounts"][clean_uid] = {
-                                "name": reg_name.strip() or f"Student #{clean_uid}",
-                                "password": reg_pwd
-                            }
-                            login_as_student(clean_uid, reg_name)
-                            st.session_state.active_nav = "My profile"
+                            login_as_student(clean_uid)
                             st.rerun()
 
-                if st.button("Already registered? Log in", key="switch_to_login", type="secondary", use_container_width=True):
-                    st.session_state.view = "login"
+                if st.button("← Back to home", key="back_home_from_login", type="secondary", use_container_width=True):
+                    st.session_state.view = "home"
                     st.rerun()
 
     st.stop()
