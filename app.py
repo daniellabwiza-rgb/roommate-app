@@ -716,7 +716,7 @@ if st.session_state.current_user_id is None:
             }
         </style>
         """, unsafe_allow_html=True)
-        if st.button("Get started", key="top_getstarted_btn", type="primary", use_container_width=True):
+        if st.button("", key="top_getstarted_btn", type="primary", use_container_width=True):
             st.session_state.view = "login"
             st.rerun()
 
@@ -739,7 +739,7 @@ if st.session_state.current_user_id is None:
 
             cta1, cta2, _ = st.columns([1.45, 1.15, 0.3])
             with cta1:
-                if st.button("Sign in with User ID", key="hero_create_btn", type="primary", use_container_width=True):
+                if st.button("Sign in", key="hero_create_btn", type="primary", use_container_width=True):
                     st.session_state.view = "login"
                     st.rerun()
             with cta2:
@@ -760,7 +760,7 @@ if st.session_state.current_user_id is None:
 
         # Smart Compatibility Matching Section
         st.markdown("""
-        <div id="features" style="margin-top: 68px; padding: 52px 24px; background-color: #f8fafc; border-radius: 28px;">
+        <div id="#features" style="margin-top: 68px; padding: 52px 24px; background-color: #f8fafc; border-radius: 28px;">
             <div style="text-align: center; margin-bottom: 36px;">
                 <h2 style="font-size: 2.05rem; font-weight: 800; color: #0f172a; letter-spacing: -0.025em; margin-bottom: 8px;">Smart Compatibility Matching</h2>
                 <p style="font-size: 0.95rem; color: #64748b; margin: 0;">Designed around actual daily lifestyle habits rather than random guessing.</p>
@@ -940,12 +940,12 @@ with st.sidebar:
             <div style="font-size:0.82rem; font-weight:700; color:#ffffff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
                 {html.escape(my_display_name)}
             </div>
-            <div style="font-size:0.68rem; color:#94a3b8;">Student ID #{html.escape(my_uid)}</div>
+            <div style="font-size:0.68rem; color:#94a3b8;">Student ID: {html.escape(my_uid)}</div>
         </div>
     </div>
     """, unsafe_allow_html=True)
 
-    if st.button("Sign out / Switch ID", key="sidebar_logout_btn", type="secondary", use_container_width=True):
+    if st.button("Sign out", key="sidebar_logout_btn", type="secondary", use_container_width=True):
         st.session_state.current_user_id = None
         st.session_state.computed_matches = None
         st.session_state.active_request_id = None
@@ -1046,7 +1046,7 @@ if st.session_state.active_nav == "Overview":
             <div class="rm-progress-fill" style="width: 100%;"></div>
         </div>
         <p style="font-size:0.8rem; color:#cbd5e1; margin:0;">
-            Your lifestyle preferences are active. To test receiving a request, sign out in the sidebar and sign in using the matched Student ID!
+            Your lifestyle preferences are active. 
         </p>
     </div>
     """, unsafe_allow_html=True)
@@ -1402,7 +1402,7 @@ elif st.session_state.active_nav == "Messages":
     <div style="margin-bottom: 18px;">
         <span style="font-size: 0.72rem; font-weight: 800; color: #7c3aed; letter-spacing: 0.08em; text-transform: uppercase;">MESSAGES</span>
         <h1 style="font-size: 1.85rem; font-weight: 800; color: #0f172a; margin: 4px 0 4px 0;">Your conversations</h1>
-        <p style="font-size: 0.84rem; color: #64748b; margin: 0;">When a student logs in with their User ID, they can accept or decline incoming requests and reply directly.</p>
+        <p style="font-size: 0.84rem; color: #64748b; margin: 0;">Messaging opens once a conversation request is accepted by both students.</p>
     </div>
     """, unsafe_allow_html=True)
 
