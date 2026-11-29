@@ -675,7 +675,7 @@ def login_as_student(user_id_str, display_name=""):
 # ============================================================================
 if st.session_state.current_user_id is None:
     # Top Navbar matching React Home Page Screenshot
-    nav_c1, nav_c2, nav_c3, nav_c4 = st.columns([4.2, 0.9, 1.0, 1.2])
+    nav_c1, nav_c2, nav_c3 = st.columns([4.2, 0.9, 1.0])
     with nav_c1:
         st.markdown(f"""
         <div style="display:flex; align-items:center; gap:32px; padding-top:4px;">
@@ -701,24 +701,7 @@ if st.session_state.current_user_id is None:
         if st.button("Sign in", key="top_signin_btn", type="secondary", use_container_width=True):
             st.session_state.view = "login"
             st.rerun()
-    with nav_c4:
-        st.markdown("""
-        <style>
-            div[data-testid="column"]:nth-of-type(4) div.stButton > button {
-                background-color: #0f172a !important;
-                color: #ffffff !important;
-                border: none !important;
-                border-radius: 14px !important;
-                box-shadow: none !important;
-            }
-            div[data-testid="column"]:nth-of-type(4) div.stButton > button:hover {
-                background-color: #1e293b !important;
-            }
-        </style>
-        """, unsafe_allow_html=True)
-        if st.button("", key="top_getstarted_btn", type="primary", use_container_width=True):
-            st.session_state.view = "login"
-            st.rerun()
+    
 
     st.markdown("<hr style='border:none; border-top:1px solid #f1f5f9; margin: 12px 0 32px 0;'>", unsafe_allow_html=True)
 
