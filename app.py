@@ -7,7 +7,7 @@ import datetime
 import html
 
 # ============================================================================
-# 1. PAGE CONFIGURATION & ROOMMATCH DESIGN SYSTEM (CUSTOM CSS + CLEAN SVG ICONS)
+# 1. PAGE CONFIGURATION & ROOMMATCH DESIGN SYSTEM
 # ============================================================================
 st.set_page_config(
     page_title="RoomMatch | Lifestyle Roommate Finder",
@@ -16,36 +16,50 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-# Custom SVG Icon Library (No AI sparkles or cartoonish emojis)
+# Custom SVG Icon Library
 ICONS = {
     "logo": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
     "sun": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
     "wallet": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>',
-    "sliders": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg>',
-    "users": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
     "pin": '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
     "check": '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
-    "shield": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>',
-    "info": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>',
-    "send": '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>',
-    "message": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'
+    "check_green": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
+    "home_purple": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+    "clock_purple": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+    "user_purple": '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+    "message": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+    "bell": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>'
 }
 
-# Initialize persistent session state for matches, connection requests, and chats
+# ============================================================================
+# 2. SHARED MULTI-USER STORE (ALLOWS SENDER & RECEIVER TO LOG IN & RESPOND)
+# ============================================================================
+@st.cache_resource
+def get_shared_network_store():
+    """
+    Shared server-side store across sessions/logins so Student A can send a
+    request, log out, log in as Student B (using Student B's user_id), accept
+    the request, and exchange real messages.
+    """
+    return {
+        "accounts": {},   # user_id -> {"password": str, "name": str, "profile": dict}
+        "requests": [],   # list of {"id": str, "sender_id": str, "sender_name": str, "receiver_id": str, "receiver_name": str, "score": int, "location": str, "room": str, "status": "pending"|"accepted"|"declined", "created_at": str}
+        "messages": {}    # request_id -> list of {"sender_id": str, "text": str, "time": str}
+    }
+
+shared_store = get_shared_network_store()
+
+# Session state initialization
+if "view" not in st.session_state:
+    st.session_state.view = "home"  # "home" | "login" | "register" | "dashboard"
 if "current_user_id" not in st.session_state:
-    st.session_state.current_user_id = ""
+    st.session_state.current_user_id = None
 if "active_nav" not in st.session_state:
-    st.session_state.active_nav = "My profile"
+    st.session_state.active_nav = "Overview"
 if "computed_matches" not in st.session_state:
     st.session_state.computed_matches = None
-if "connections" not in st.session_state:
-    # Maps student_id -> {"status": "pending" | "accepted", "student": dict}
-    st.session_state.connections = {}
-if "chat_threads" not in st.session_state:
-    # Maps student_id -> list of {"sender": "me" | "them", "text": str, "time": str}
-    st.session_state.chat_threads = {}
-if "active_chat_id" not in st.session_state:
-    st.session_state.active_chat_id = None
+if "active_request_id" not in st.session_state:
+    st.session_state.active_request_id = None
 if "selected_interests_saved" not in st.session_state:
     st.session_state.selected_interests_saved = []
 if "profile_inputs" not in st.session_state:
@@ -69,21 +83,18 @@ if "profile_inputs" not in st.session_state:
         "room_type": "any",
     }
 
+# ============================================================================
+# 3. GLOBAL STYLES (MATCHING REACT LANDING & DASHBOARD DESIGN)
+# ============================================================================
 st.markdown("""
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
-    /* Global Reset & RoomMatch Soft Slate Canvas */
     html, body, [class*="css"] {
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         color: #1e293b;
     }
 
-    .stApp {
-        background-color: #f8fafc;
-    }
-
-    /* Hide default Streamlit chrome while keeping sidebar functional */
     header[data-testid="stHeader"] {
         background: transparent;
     }
@@ -91,12 +102,12 @@ st.markdown("""
     footer {visibility: hidden;}
 
     .block-container {
-        padding-top: 1.5rem !important;
+        padding-top: 1.2rem !important;
         padding-bottom: 3rem !important;
-        max-width: 1120px !important;
+        max-width: 1160px !important;
     }
 
-    /* Dark Slate Left Sidebar matching React App */
+    /* Dark Slate Sidebar (Shown when signed in) */
     section[data-testid="stSidebar"] {
         background-color: #0f172a !important;
         border-right: 1px solid #1e293b !important;
@@ -104,16 +115,6 @@ st.markdown("""
     section[data-testid="stSidebar"] * {
         color: #f8fafc;
     }
-    section[data-testid="stSidebar"] div[data-baseweb="input"] > div {
-        background-color: #1e293b !important;
-        border-color: #334155 !important;
-        color: #ffffff !important;
-    }
-    section[data-testid="stSidebar"] input {
-        color: #ffffff !important;
-    }
-
-    /* Sidebar Navigation Buttons */
     section[data-testid="stSidebar"] div.stButton > button {
         background-color: transparent !important;
         color: #94a3b8 !important;
@@ -136,7 +137,63 @@ st.markdown("""
         border-left: 3px solid #7c3aed !important;
     }
 
-    /* Top Header Bar matching React Workspace */
+    /* Buttons */
+    div.stButton > button[kind="primary"] {
+        background-color: #7c3aed !important;
+        color: #ffffff !important;
+        border: none !important;
+        border-radius: 14px !important;
+        padding: 0.72rem 1.6rem !important;
+        font-weight: 700 !important;
+        font-size: 0.88rem !important;
+        box-shadow: 0 6px 18px rgba(124, 58, 237, 0.25) !important;
+        transition: all 0.2s ease !important;
+    }
+    div.stButton > button[kind="primary"]:hover {
+        background-color: #6d28d9 !important;
+        transform: translateY(-1px);
+    }
+
+    div.stButton > button[kind="secondary"] {
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 14px !important;
+        font-weight: 600 !important;
+        font-size: 0.86rem !important;
+        padding: 0.68rem 1.4rem !important;
+        transition: all 0.2s ease !important;
+    }
+    div.stButton > button[kind="secondary"]:hover {
+        background-color: #f8fafc !important;
+        border-color: #cbd5e1 !important;
+    }
+
+    /* Card Containers */
+    div[data-testid="stVerticalBlockBorderWrapper"] {
+        background-color: #ffffff;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 22px !important;
+        padding: 14px 18px !important;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    label[data-testid="stWidgetLabel"] p {
+        font-size: 0.74rem !important;
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.04em !important;
+        color: #334155 !important;
+    }
+
+    div[data-baseweb="select"] > div,
+    div[data-baseweb="input"] > div {
+        border-radius: 12px !important;
+        border-color: #e2e8f0 !important;
+        background-color: #ffffff !important;
+    }
+
+    /* Top Header Bar inside Dashboard */
     .rm-topbar {
         background-color: #ffffff;
         border: 1px solid #e2e8f0;
@@ -147,15 +204,6 @@ st.markdown("""
         justify-content: space-between;
         margin-bottom: 24px;
         box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
-    }
-    .rm-topbar-title {
-        font-size: 0.92rem;
-        font-weight: 800;
-        color: #1e293b;
-    }
-    .rm-topbar-sub {
-        font-size: 0.75rem;
-        color: #64748b;
     }
     .rm-user-pill {
         display: inline-flex;
@@ -182,7 +230,7 @@ st.markdown("""
         font-weight: 700;
     }
 
-    /* Overview KPI Metric Cards */
+    /* Overview KPI Cards */
     .rm-kpi-card {
         background-color: #ffffff;
         border: 1px solid #e2e8f0;
@@ -207,7 +255,7 @@ st.markdown("""
         color: #94a3b8;
     }
 
-    /* Dark Profile Strength Card matching Overview Tab */
+    /* Dark Strength Card */
     .rm-strength-card {
         background-color: #0f172a;
         color: #ffffff;
@@ -230,74 +278,7 @@ st.markdown("""
         border-radius: 9999px;
     }
 
-    /* White Card Containers for Form Columns */
-    div[data-testid="stVerticalBlockBorderWrapper"] {
-        background-color: #ffffff;
-        border: 1px solid #e2e8f0 !important;
-        border-radius: 22px !important;
-        padding: 12px 16px !important;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-    }
-
-    .rm-section-header {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding-bottom: 12px;
-        margin-bottom: 14px;
-        border-bottom: 1px solid #f1f5f9;
-    }
-    .rm-section-icon {
-        width: 34px;
-        height: 34px;
-        border-radius: 10px;
-        background-color: #f5f3ff;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    .rm-section-title {
-        font-size: 1rem;
-        font-weight: 700;
-        color: #0f172a;
-        margin: 0;
-    }
-
-    /* Input Labels & Widgets */
-    label[data-testid="stWidgetLabel"] p {
-        font-size: 0.74rem !important;
-        font-weight: 700 !important;
-        text-transform: uppercase !important;
-        letter-spacing: 0.04em !important;
-        color: #334155 !important;
-    }
-
-    div[data-baseweb="select"] > div,
-    div[data-baseweb="input"] > div {
-        border-radius: 12px !important;
-        border-color: #e2e8f0 !important;
-        background-color: #ffffff !important;
-    }
-
-    /* Primary RoomMatch Violet Button */
-    div.stButton > button[kind="primary"] {
-        background-color: #7c3aed !important;
-        color: #ffffff !important;
-        border: none !important;
-        border-radius: 14px !important;
-        padding: 0.75rem 2rem !important;
-        font-weight: 700 !important;
-        font-size: 0.92rem !important;
-        box-shadow: 0 6px 18px rgba(124, 58, 237, 0.28) !important;
-        transition: all 0.2s ease !important;
-        width: 100%;
-    }
-    div.stButton > button[kind="primary"]:hover {
-        background-color: #6d28d9 !important;
-        transform: translateY(-1px);
-    }
-
-    /* Roommate Match Cards matching React Recommendations Tab */
+    /* Match Cards */
     .rm-match-card {
         background-color: #ffffff;
         border: 1px solid #e2e8f0;
@@ -305,11 +286,6 @@ st.markdown("""
         padding: 22px 24px;
         margin-bottom: 12px;
         box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-        transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .rm-match-card:hover {
-        border-color: #c4b5fd;
-        box-shadow: 0 8px 22px rgba(124, 58, 237, 0.08);
     }
     .rm-card-top {
         display: flex;
@@ -380,7 +356,7 @@ st.markdown("""
         display: flex;
         flex-wrap: wrap;
         gap: 7px;
-        margin-top: 10px;
+        margin-top: 8px;
     }
     .rm-tag-shared {
         background-color: #f5f3ff;
@@ -413,23 +389,32 @@ st.markdown("""
         font-weight: 600;
     }
 
-    /* Secondary Button Styling for Connect & Chat Actions */
-    div.stButton > button[kind="secondary"] {
-        background-color: #f5f3ff !important;
-        color: #7c3aed !important;
-        border: 1px solid #ddd6fe !important;
-        border-radius: 12px !important;
-        font-weight: 700 !important;
-        font-size: 0.82rem !important;
-        padding: 0.55rem 1.2rem !important;
-        transition: all 0.2s ease !important;
+    /* Section Header inside Profile Cards */
+    .rm-section-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding-bottom: 12px;
+        margin-bottom: 14px;
+        border-bottom: 1px solid #f1f5f9;
     }
-    div.stButton > button[kind="secondary"]:hover {
-        background-color: #ede9fe !important;
-        border-color: #c4b5fd !important;
+    .rm-section-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background-color: #f5f3ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .rm-section-title {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin: 0;
     }
 
-    /* Chat Bubble Styles */
+    /* Chat Bubbles */
     .rm-msg-row-me {
         display: flex;
         justify-content: flex-end;
@@ -460,7 +445,7 @@ st.markdown("""
     }
     .rm-msg-time {
         font-size: 0.66rem;
-        opacity: 0.72;
+        opacity: 0.75;
         margin-top: 4px;
         text-align: right;
     }
@@ -468,7 +453,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ============================================================================
-# 2. CACHE & LOAD TRAINED K-MODES MODEL ASSETS
+# 4. LOAD TRAINED K-MODES MODEL ASSETS
 # ============================================================================
 @st.cache_resource
 def load_assets():
@@ -486,7 +471,6 @@ except Exception as e:
     st.error(f"Error loading model assets: {e}. Please ensure model.joblib, students_model.csv, and meta.json are in the app directory.")
     st.stop()
 
-# Extract unique interests from dataset
 all_interests = set()
 for interests_str in df_students['interests'].dropna():
     for item in str(interests_str).split('|'):
@@ -496,8 +480,51 @@ for interests_str in df_students['interests'].dropna():
 all_interests = sorted(list(all_interests))
 
 # ============================================================================
-# 3. HELPER FUNCTION TO COMPUTE MATCHES
+# 5. HELPER FUNCTIONS FOR DATASET PROFILE SYNC & K-MODES MATCHING
 # ============================================================================
+def prefill_profile_from_dataset(user_id_str):
+    """If the logging-in student ID exists in students_model.csv, load their saved attributes."""
+    if user_id_str in shared_store["accounts"] and "profile" in shared_store["accounts"][user_id_str]:
+        st.session_state.profile_inputs = shared_store["accounts"][user_id_str]["profile"].copy()
+        return
+
+    match_rows = df_students[df_students['user_id'].astype(str) == str(user_id_str)]
+    if not match_rows.empty:
+        row = match_rows.iloc[0]
+        clean_map = {"low": 1, "medium": 3, "high": 5}
+        wake_map = {
+            "early": datetime.time(5, 30),
+            "mid": datetime.time(7, 30),
+            "late": datetime.time(9, 30)
+        }
+        budget_map = {
+            "low": (3000, max(5000, int(budget_edges[0]) - 500)),
+            "medium": (int(budget_edges[0]), int(budget_edges[1])),
+            "high": (int(budget_edges[1]) + 500, int(budget_edges[1]) + 10000)
+        }
+        b_min, b_max = budget_map.get(str(row.get('budget_band', 'medium')), (5000, 15000))
+        raw_ints = [i.strip() for i in str(row.get('interests', '')).split('|') if i.strip() in all_interests]
+
+        st.session_state.profile_inputs = {
+            "sleep_schedule": str(row.get('sleep_schedule', 'early_bird')) if str(row.get('sleep_schedule')) in ['early_bird', 'flexible', 'night_owl'] else 'early_bird',
+            "wake_time": wake_map.get(str(row.get('wake_time_band', 'mid')), datetime.time(7, 30)),
+            "smoking": str(row.get('smoking', 'non_smoker')) if str(row.get('smoking')) in ['non_smoker', 'occasional', 'smoker'] else 'non_smoker',
+            "drinking": str(row.get('drinking', 'non_drinker')) if str(row.get('drinking')) in ['non_drinker', 'social', 'drinker'] else 'non_drinker',
+            "cleanliness": clean_map.get(str(row.get('cleanliness_band', 'high')), 4),
+            "noise": clean_map.get(str(row.get('noise_band', 'low')), 2),
+            "guests": str(row.get('guests_preference', 'rarely')) if str(row.get('guests_preference')) in ['rarely', 'sometimes', 'frequently'] else 'rarely',
+            "study_habit": str(row.get('study_habit', 'quiet')) if str(row.get('study_habit')) in ['quiet', 'background_noise_ok', 'group_study', 'rarely_studies_at_home'] else 'quiet',
+            "budget_min": b_min,
+            "budget_max": b_max,
+            "own_gender": str(row.get('gender', 'female')) if str(row.get('gender')) in ['female', 'male', 'non_binary', 'prefer_not_to_say'] else 'female',
+            "pref_gender": str(row.get('gender_preference', 'any')) if str(row.get('gender_preference')) in ['any', 'female', 'male', 'non_binary'] else 'any',
+            "food_pref": str(row.get('food_preference', 'no_preference')) if str(row.get('food_preference')) in ['no_preference', 'vegetarian', 'vegan', 'non_vegetarian'] else 'no_preference',
+            "pets": str(row.get('pets', 'no_pets')) if str(row.get('pets')) in ['no_pets', 'has_pets', 'okay_with_pets', 'not_okay_with_pets'] else 'no_pets',
+            "selected_interests": raw_ints,
+            "location": str(row.get('location', 'Kathmandu')).title(),
+            "room_type": str(row.get('room_type_preference', 'any')) if str(row.get('room_type_preference')) in ['any', 'single_room', 'shared_room', 'entire_place', 'private_room'] else 'any',
+        }
+
 def run_matching_engine(inputs):
     cleanliness_band = 'low' if inputs['cleanliness'] <= 2 else ('medium' if inputs['cleanliness'] == 3 else 'high')
     noise_band = 'low' if inputs['noise'] <= 2 else ('medium' if inputs['noise'] == 3 else 'high')
@@ -580,9 +607,9 @@ def run_matching_engine(inputs):
         candidates_df['shared_interests_list'] = [r[1] for r in results]
         return candidates_df
 
-    # Exclude the signed-in student ID if it exists in the dataset
+    # Exclude signed-in user from candidate list
     pool_df = df_students.copy()
-    my_id = st.session_state.current_user_id.strip()
+    my_id = str(st.session_state.current_user_id or "").strip()
     if my_id:
         pool_df = pool_df[pool_df['user_id'].astype(str) != my_id]
 
@@ -627,9 +654,280 @@ def run_matching_engine(inputs):
     st.session_state.computed_matches = final_matches.reset_index(drop=True) if not final_matches.empty else pd.DataFrame()
     st.session_state.selected_interests_saved = list(inputs['selected_interests'])
 
+def login_as_student(user_id_str, display_name=""):
+    uid = str(user_id_str).strip()
+    if uid not in shared_store["accounts"]:
+        shared_store["accounts"][uid] = {
+            "name": display_name.strip() or f"Student #{uid}",
+            "password": ""
+        }
+    elif display_name.strip():
+        shared_store["accounts"][uid]["name"] = display_name.strip()
+
+    st.session_state.current_user_id = uid
+    prefill_profile_from_dataset(uid)
+    run_matching_engine(st.session_state.profile_inputs)
+    st.session_state.view = "dashboard"
+    st.session_state.active_nav = "Overview"
+
 # ============================================================================
-# 4. DARK SLATE SIDEBAR NAVIGATION (MATCHING REACT WORKSPACE)
+# 6. PUBLIC LANDING HOME PAGE & AUTH VIEWS (WHEN NOT LOGGED IN)
 # ============================================================================
+if st.session_state.current_user_id is None:
+    # Top Navbar matching React Home Page
+    nav_c1, nav_c2, nav_c3, nav_c4 = st.columns([3.8, 1.2, 1.1, 1.3])
+    with nav_c1:
+        st.markdown(f"""
+        <div style="display:flex; align-items:center; gap:28px; padding-top:4px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+                <div style="width:34px; height:34px; background:#7c3aed; border-radius:10px; display:flex; align-items:center; justify-content:center;">
+                    {ICONS['logo']}
+                </div>
+                <span style="font-size:1.25rem; font-weight:800; color:#0f172a; letter-spacing:-0.02em;">RoomMatch</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:20px; font-size:0.86rem; font-weight:500; color:#475569;">
+                <a href="#how-it-works" style="text-decoration:none; color:#475569;">How it works</a>
+                <a href="#features" style="text-decoration:none; color:#475569;">Features</a>
+                <a href="#privacy" style="text-decoration:none; color:#475569;">Privacy</a>
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+    with nav_c2:
+        if st.session_state.view != "home":
+            if st.button("Home", key="top_home_btn", type="secondary", use_container_width=True):
+                st.session_state.view = "home"
+                st.rerun()
+    with nav_c3:
+        if st.button("Sign in", key="top_signin_btn", type="secondary", use_container_width=True):
+            st.session_state.view = "login"
+            st.rerun()
+    with nav_c4:
+        if st.button("Get started", key="top_getstarted_btn", type="primary", use_container_width=True):
+            st.session_state.view = "register"
+            st.rerun()
+
+    st.markdown("<hr style='border:none; border-top:1px solid #f1f5f9; margin: 12px 0 28px 0;'>", unsafe_allow_html=True)
+
+    # ---------------- HOME PAGE VIEW ----------------
+    if st.session_state.view == "home":
+        hero_left, hero_right = st.columns([1.05, 1.0], gap="large")
+        with hero_left:
+            st.markdown("""
+            <div style="padding-top: 18px;">
+                <h1 style="font-size: 3.1rem; font-weight: 900; color: #0f172a; line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 20px;">
+                    Find a roommate whose routine fits yours.
+                </h1>
+                <p style="font-size: 1.05rem; color: #475569; line-height: 1.65; margin-bottom: 28px;">
+                    RoomMatch compares sleep schedules, cleanliness habits, study routines, and accommodation preferences to find your ideal university roommate.
+                </p>
+            </div>
+            """, unsafe_allow_html=True)
+
+            cta1, cta2 = st.columns([1.2, 1.0])
+            with cta1:
+                if st.button("Create student account", key="hero_create_btn", type="primary", use_container_width=True):
+                    st.session_state.view = "register"
+                    st.rerun()
+            with cta2:
+                if st.button("Sign in with Student ID", key="hero_signin_btn", type="secondary", use_container_width=True):
+                    st.session_state.view = "login"
+                    st.rerun()
+
+        with hero_right:
+            st.markdown("""
+            <div style="background:#ffffff; padding:12px; border-radius:26px; border:1px solid #f1f5f9; box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12);">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80"
+                     alt="Students studying together"
+                     style="width:100%; height:340px; object-fit:cover; border-radius:18px; display:block;" />
+            </div>
+            """, unsafe_allow_html=True)
+
+        # Smart Compatibility Matching Section
+        st.markdown("""
+        <div id="features" style="margin-top: 64px; padding: 48px 24px; background-color: #f8fafc; border-radius: 28px;">
+            <div style="text-align: center; margin-bottom: 36px;">
+                <h2 style="font-size: 1.95rem; font-weight: 800; color: #0f172a; margin-bottom: 8px;">Smart Compatibility Matching</h2>
+                <p style="font-size: 0.95rem; color: #64748b; margin: 0;">Designed around actual daily lifestyle habits rather than random guessing.</p>
+            </div>
+        """, unsafe_allow_html=True)
+
+        f1, f2, f3 = st.columns(3, gap="medium")
+        with f1:
+            st.markdown(f"""
+            <div style="background:#ffffff; padding:28px; border-radius:20px; border:1px solid #f1f5f9; box-shadow:0 2px 8px rgba(15,23,42,0.03); height:100%;">
+                <div style="width:44px; height:44px; border-radius:12px; background:#f5f3ff; display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
+                    {ICONS['clock_purple']}
+                </div>
+                <h3 style="font-size:1.1rem; font-weight:800; color:#0f172a; margin-bottom:8px;">Sleep Schedules</h3>
+                <p style="font-size:0.86rem; color:#64748b; line-height:1.55; margin:0;">Match with early risers or night owls so your sleep routines never clash.</p>
+            </div>
+            """, unsafe_allow_html=True)
+        with f2:
+            st.markdown(f"""
+            <div style="background:#ffffff; padding:28px; border-radius:20px; border:1px solid #f1f5f9; box-shadow:0 2px 8px rgba(15,23,42,0.03); height:100%;">
+                <div style="width:44px; height:44px; border-radius:12px; background:#dcfce7; display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
+                    {ICONS['check_green']}
+                </div>
+                <h3 style="font-size:1.1rem; font-weight:800; color:#0f172a; margin-bottom:8px;">Cleanliness & Habits</h3>
+                <p style="font-size:0.86rem; color:#64748b; line-height:1.55; margin:0;">Align on room tidiness, guest rules, and study volume preferences.</p>
+            </div>
+            """, unsafe_allow_html=True)
+        with f3:
+            st.markdown(f"""
+            <div style="background:#ffffff; padding:28px; border-radius:20px; border:1px solid #f1f5f9; box-shadow:0 2px 8px rgba(15,23,42,0.03); height:100%;">
+                <div style="width:44px; height:44px; border-radius:12px; background:#f3e8ff; display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
+                    {ICONS['home_purple']}
+                </div>
+                <h3 style="font-size:1.1rem; font-weight:800; color:#0f172a; margin-bottom:8px;">Accommodation Needs</h3>
+                <p style="font-size:0.86rem; color:#64748b; line-height:1.55; margin:0;">Filter by budget range, location preferences, and single or shared room options.</p>
+            </div>
+            """, unsafe_allow_html=True)
+
+        st.markdown("</div>", unsafe_allow_html=True)
+
+        # How RoomMatch Works Section
+        st.markdown("""
+        <div id="how-it-works" style="margin-top: 56px; padding: 20px 10px;">
+            <h2 style="text-align:center; font-size:1.95rem; font-weight:800; color:#0f172a; margin-bottom:36px;">How RoomMatch Works</h2>
+        </div>
+        """, unsafe_allow_html=True)
+
+        s1, s2, s3 = st.columns(3, gap="medium")
+        with s1:
+            st.markdown("""
+            <div style="background:#ffffff; padding:28px; border-radius:20px; border:1px solid #f1f5f9; box-shadow:0 2px 8px rgba(15,23,42,0.03); text-align:center;">
+                <div style="width:44px; height:44px; border-radius:9999px; background:#0f172a; color:#ffffff; font-weight:800; display:flex; align-items:center; justify-content:center; margin:0 auto 16px auto;">1</div>
+                <h3 style="font-size:1.05rem; font-weight:800; color:#0f172a; margin-bottom:8px;">Create Your Account</h3>
+                <p style="font-size:0.85rem; color:#64748b; line-height:1.55; margin:0;">Register or sign in with your Student ID to join your university network.</p>
+            </div>
+            """, unsafe_allow_html=True)
+        with s2:
+            st.markdown("""
+            <div style="background:#ffffff; padding:28px; border-radius:20px; border:1px solid #f1f5f9; box-shadow:0 2px 8px rgba(15,23,42,0.03); text-align:center;">
+                <div style="width:44px; height:44px; border-radius:9999px; background:#7c3aed; color:#ffffff; font-weight:800; display:flex; align-items:center; justify-content:center; margin:0 auto 16px auto;">2</div>
+                <h3 style="font-size:1.05rem; font-weight:800; color:#0f172a; margin-bottom:8px;">Complete Lifestyle Questionnaire</h3>
+                <p style="font-size:0.85rem; color:#64748b; line-height:1.55; margin:0;">Answer key questions about your sleep, study habits, tidiness, and budget.</p>
+            </div>
+            """, unsafe_allow_html=True)
+        with s3:
+            st.markdown("""
+            <div style="background:#ffffff; padding:28px; border-radius:20px; border:1px solid #f1f5f9; box-shadow:0 2px 8px rgba(15,23,42,0.03); text-align:center;">
+                <div style="width:44px; height:44px; border-radius:9999px; background:#0f172a; color:#ffffff; font-weight:800; display:flex; align-items:center; justify-content:center; margin:0 auto 16px auto;">3</div>
+                <h3 style="font-size:1.05rem; font-weight:800; color:#0f172a; margin-bottom:8px;">Connect & Chat Safely</h3>
+                <p style="font-size:0.85rem; color:#64748b; line-height:1.55; margin:0;">Send conversation requests to compatible matches and chat once they accept.</p>
+            </div>
+            """, unsafe_allow_html=True)
+
+        # Privacy Section
+        st.markdown(f"""
+        <div id="privacy" style="margin-top: 56px; padding: 48px 24px; background-color: #f8fafc; border-radius: 28px; text-align: center;">
+            <div style="width:48px; height:48px; border-radius:16px; background:#f3e8ff; display:flex; align-items:center; justify-content:center; margin:0 auto 16px auto;">
+                {ICONS['user_purple']}
+            </div>
+            <h2 style="font-size:1.85rem; font-weight:800; color:#0f172a; margin-bottom:10px;">Privacy & Verification First</h2>
+            <p style="font-size:0.92rem; color:#64748b; max-width:620px; margin:0 auto; line-height:1.6;">
+                RoomMatch uses consent-based messaging. Conversations only open when the receiving student accepts your request.
+            </p>
+        </div>
+        <div style="text-align:center; padding: 28px 0 8px 0; font-size:0.8rem; color:#94a3b8;">
+            © {datetime.datetime.now().year} RoomMatch.
+        </div>
+        """, unsafe_allow_html=True)
+
+    # ---------------- SIGN IN VIEW ----------------
+    elif st.session_state.view == "login":
+        _, login_col, _ = st.columns([1, 1.4, 1])
+        with login_col:
+            with st.container(border=True):
+                st.markdown("""
+                <h2 style="font-size:1.6rem; font-weight:800; color:#0f172a; margin-bottom:4px;">Welcome back</h2>
+                <p style="font-size:0.84rem; color:#64748b; margin-bottom:18px;">
+                    Sign in using any Student / User ID (including a matched student's ID to accept incoming requests).
+                </p>
+                """, unsafe_allow_html=True)
+
+                sample_ids = df_students['user_id'].astype(str).head(6).tolist()
+                st.caption(f"Sample Student IDs in dataset: {', '.join(sample_ids)}")
+
+                with st.form("signin_form"):
+                    login_uid = st.text_input("Student / User ID", placeholder="e.g. 1 or 1042")
+                    login_pwd = st.text_input("Password", type="password", placeholder="Enter password (or leave blank for dataset IDs)")
+                    submitted_login = st.form_submit_button("Sign in", type="primary", use_container_width=True)
+
+                    if submitted_login:
+                        clean_uid = login_uid.strip()
+                        if not clean_uid:
+                            st.error("Please enter a Student / User ID.")
+                        else:
+                            acc = shared_store["accounts"].get(clean_uid)
+                            if acc and acc.get("password") and login_pwd != acc["password"]:
+                                st.error("Incorrect password for this Student ID.")
+                            else:
+                                login_as_student(clean_uid)
+                                st.rerun()
+
+                if st.button("New to RoomMatch? Create an account", key="switch_to_reg", type="secondary", use_container_width=True):
+                    st.session_state.view = "register"
+                    st.rerun()
+
+    # ---------------- CREATE STUDENT ACCOUNT VIEW ----------------
+    elif st.session_state.view == "register":
+        _, reg_col, _ = st.columns([1, 1.5, 1])
+        with reg_col:
+            with st.container(border=True):
+                st.markdown("""
+                <h2 style="font-size:1.6rem; font-weight:800; color:#0f172a; margin-bottom:4px;">Create your student account</h2>
+                <p style="font-size:0.84rem; color:#64748b; margin-bottom:18px;">
+                    Choose a Student ID and name so potential roommates can identify you when you connect.
+                </p>
+                """, unsafe_allow_html=True)
+
+                with st.form("register_form"):
+                    reg_uid = st.text_input("Student / User ID", placeholder="e.g. 5001")
+                    reg_name = st.text_input("Full name (optional)", placeholder="e.g. Daniella Bwiza")
+                    reg_pwd = st.text_input("Password", type="password", placeholder="Create a password")
+                    reg_confirm = st.text_input("Confirm password", type="password", placeholder="Repeat password")
+                    submitted_reg = st.form_submit_button("Create account", type="primary", use_container_width=True)
+
+                    if submitted_reg:
+                        clean_uid = reg_uid.strip()
+                        if not clean_uid:
+                            st.error("Please enter a Student / User ID.")
+                        elif reg_pwd != reg_confirm:
+                            st.error("Passwords do not match.")
+                        else:
+                            shared_store["accounts"][clean_uid] = {
+                                "name": reg_name.strip() or f"Student #{clean_uid}",
+                                "password": reg_pwd
+                            }
+                            login_as_student(clean_uid, reg_name)
+                            st.session_state.active_nav = "My profile"
+                            st.rerun()
+
+                if st.button("Already registered? Log in", key="switch_to_login", type="secondary", use_container_width=True):
+                    st.session_state.view = "login"
+                    st.rerun()
+
+    st.stop()
+
+# ============================================================================
+# 7. AUTHENTICATED STUDENT WORKSPACE (SIDEBAR + 4 VIEWS)
+# ============================================================================
+my_uid = str(st.session_state.current_user_id)
+my_account = shared_store["accounts"].get(my_uid, {"name": f"Student #{my_uid}"})
+my_display_name = my_account.get("name") or f"Student #{my_uid}"
+
+# Compute incoming pending requests & active conversations for logged-in student
+my_incoming_pending = [
+    r for r in shared_store["requests"]
+    if str(r["receiver_id"]) == my_uid and r["status"] == "pending"
+]
+my_all_requests = [
+    r for r in shared_store["requests"]
+    if (str(r["sender_id"]) == my_uid or str(r["receiver_id"]) == my_uid) and r["status"] in ["pending", "accepted"]
+]
+
+# Dark Slate Left Sidebar
 with st.sidebar:
     st.markdown(f"""
     <div style="display:flex; align-items:center; gap:12px; padding: 6px 4px 22px 4px;">
@@ -641,13 +939,11 @@ with st.sidebar:
     <p style="font-size:0.68rem; font-weight:700; color:#64748b; letter-spacing:0.08em; text-transform:uppercase; margin: 0 0 8px 8px;">YOUR SPACE</p>
     """, unsafe_allow_html=True)
 
-    pending_count = sum(1 for c in st.session_state.connections.values() if c["status"] == "pending")
-    msg_badge = f" ({pending_count})" if pending_count > 0 else ""
-
+    badge_str = f" ({len(my_incoming_pending)})" if len(my_incoming_pending) > 0 else ""
     nav_items = [
         ("Overview", "Overview"),
         ("Matches", "Matches"),
-        ("Messages", f"Messages{msg_badge}"),
+        ("Messages", f"Messages{badge_str}"),
         ("My profile", "My profile"),
     ]
 
@@ -658,62 +954,65 @@ with st.sidebar:
             st.rerun()
 
     st.markdown("<div style='height: 36px;'></div>", unsafe_allow_html=True)
-    st.markdown("""
-    <p style="font-size:0.68rem; font-weight:700; color:#64748b; letter-spacing:0.08em; text-transform:uppercase; margin: 0 0 8px 8px;">STUDENT IDENTITY</p>
-    """, unsafe_allow_html=True)
 
-    entered_id = st.text_input(
-        "Your Student ID",
-        value=st.session_state.current_user_id,
-        placeholder="e.g. 1042",
-        help="Enter your Student ID from the dataset so matches know who is connecting."
-    )
-    if entered_id != st.session_state.current_user_id:
-        st.session_state.current_user_id = entered_id.strip()
-
-    display_uid = st.session_state.current_user_id if st.session_state.current_user_id else "Guest Student"
-    avatar_initials = display_uid[-2:].upper() if st.session_state.current_user_id and len(display_uid) >= 2 else "ST"
-
+    avatar_initials = my_uid[-2:].upper() if len(my_uid) >= 2 else "ST"
     st.markdown(f"""
-    <div style="margin-top: 14px; background: rgba(30, 41, 59, 0.75); border: 1px solid #334155; border-radius: 16px; padding: 12px 14px; display:flex; align-items:center; gap:10px;">
+    <div style="background: rgba(30, 41, 59, 0.8); border: 1px solid #334155; border-radius: 16px; padding: 12px 14px; display:flex; align-items:center; gap:10px; margin-bottom: 12px;">
         <div style="width:36px; height:36px; border-radius:9999px; background:#7c3aed; color:#ffffff; font-weight:800; font-size:0.78rem; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
             {html.escape(avatar_initials)}
         </div>
         <div style="overflow:hidden;">
-            <div style="font-size:0.8rem; font-weight:700; color:#ffffff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-                {html.escape(f"Student #{display_uid}" if st.session_state.current_user_id else "Student Account")}
+            <div style="font-size:0.82rem; font-weight:700; color:#ffffff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                {html.escape(my_display_name)}
             </div>
-            <div style="font-size:0.68rem; color:#94a3b8;">Verified Student Portal</div>
+            <div style="font-size:0.68rem; color:#94a3b8;">Student ID #{html.escape(my_uid)}</div>
         </div>
     </div>
     """, unsafe_allow_html=True)
 
-# ============================================================================
-# 5. TOP HEADER BAR (MATCHING REACT WORKSPACE HEADER)
-# ============================================================================
-matches_count = len(st.session_state.computed_matches) if st.session_state.computed_matches is not None else 0
-connections_count = len(st.session_state.connections)
+    if st.button("Sign out / Switch ID", key="sidebar_logout_btn", type="secondary", use_container_width=True):
+        st.session_state.current_user_id = None
+        st.session_state.computed_matches = None
+        st.session_state.active_request_id = None
+        st.session_state.view = "home"
+        st.rerun()
 
+# Top Header Bar inside Dashboard
+matches_count = len(st.session_state.computed_matches) if st.session_state.computed_matches is not None else 0
 st.markdown(f"""
 <div class="rm-topbar">
     <div>
-        <div class="rm-topbar-title">RoomMatch Student Workspace</div>
-        <div class="rm-topbar-sub">Lifestyle-based roommate finder</div>
+        <div style="font-size:0.92rem; font-weight:800; color:#1e293b;">RoomMatch Student Workspace</div>
+        <div style="font-size:0.75rem; color:#64748b;">Signed in as {html.escape(my_display_name)} (ID #{html.escape(my_uid)})</div>
     </div>
     <div style="display:flex; align-items:center; gap:10px;">
-        <span class="rm-notif-pill">{connections_count} Active Connection{'' if connections_count == 1 else 's'}</span>
-        <span class="rm-user-pill">{html.escape(f"ID #{display_uid}" if st.session_state.current_user_id else "Enter ID in Sidebar")}</span>
+        <span class="rm-notif-pill">{len(my_incoming_pending)} Incoming Request{'' if len(my_incoming_pending) == 1 else 's'}</span>
+        <span class="rm-user-pill">ID #{html.escape(my_uid)}</span>
     </div>
 </div>
 """, unsafe_allow_html=True)
 
+# Incoming Request Alert Banner if another student sent a request to this User ID
+if my_incoming_pending and st.session_state.active_nav != "Messages":
+    latest_req = my_incoming_pending[0]
+    with st.container(border=True):
+        al1, al2 = st.columns([3.2, 1.2])
+        with al1:
+            st.markdown(
+                f"**New Conversation Request:** **{html.escape(latest_req['sender_name'])}** (ID #{html.escape(str(latest_req['sender_id']))}) wants to connect with you ({latest_req['score']}% match)."
+            )
+        with al2:
+            if st.button("Review in Messages", key="banner_review_btn", type="primary", use_container_width=True):
+                st.session_state.active_request_id = latest_req["id"]
+                st.session_state.active_nav = "Messages"
+                st.rerun()
+
 # ============================================================================
-# 6. VIEW 1: OVERVIEW TAB (MATCHING REACT DASHBOARD)
+# VIEW A: OVERVIEW TAB
 # ============================================================================
 if st.session_state.active_nav == "Overview":
     hour = datetime.datetime.now().hour
     greeting = "Good morning" if hour < 12 else ("Good afternoon" if hour < 18 else "Good evening")
-    id_greeting = f"Student #{st.session_state.current_user_id}" if st.session_state.current_user_id else "Student"
 
     very_high_count = 0
     if st.session_state.computed_matches is not None and not st.session_state.computed_matches.empty:
@@ -722,19 +1021,18 @@ if st.session_state.active_nav == "Overview":
     st.markdown(f"""
     <div style="margin-bottom: 22px;">
         <span style="font-size: 0.72rem; font-weight: 800; color: #7c3aed; letter-spacing: 0.08em; text-transform: uppercase;">STUDENT DASHBOARD</span>
-        <h1 style="font-size: 1.9rem; font-weight: 800; color: #0f172a; margin: 4px 0 6px 0;">{greeting}, {html.escape(id_greeting)}</h1>
-        <p style="font-size: 0.86rem; color: #64748b; margin: 0;">Your housing search is taking shape. Complete your profile preferences to view compatible roommates.</p>
+        <h1 style="font-size: 1.9rem; font-weight: 800; color: #0f172a; margin: 4px 0 6px 0;">{greeting}, {html.escape(my_display_name)}</h1>
+        <p style="font-size: 0.86rem; color: #64748b; margin: 0;">Your housing search is taking shape. Review your top roommate matches or respond to conversation requests.</p>
     </div>
     """, unsafe_allow_html=True)
 
     k1, k2, k3, k4 = st.columns(4, gap="medium")
     with k1:
-        comp_pct = "100%" if st.session_state.computed_matches is not None else "75%"
-        st.markdown(f"""
+        st.markdown("""
         <div class="rm-kpi-card">
             <div class="rm-kpi-label">Profile completion</div>
-            <div class="rm-kpi-val">{comp_pct}</div>
-            <div class="rm-kpi-sub">Lifestyle preferences ready</div>
+            <div class="rm-kpi-val">100%</div>
+            <div class="rm-kpi-sub">Lifestyle routine synced</div>
         </div>
         """, unsafe_allow_html=True)
     with k2:
@@ -756,25 +1054,24 @@ if st.session_state.active_nav == "Overview":
     with k4:
         st.markdown(f"""
         <div class="rm-kpi-card">
-            <div class="rm-kpi-label">Connections</div>
-            <div class="rm-kpi-val">{connections_count}</div>
-            <div class="rm-kpi-sub">Requests & active chats</div>
+            <div class="rm-kpi-label">Active threads</div>
+            <div class="rm-kpi-val">{len(my_all_requests)}</div>
+            <div class="rm-kpi-sub">{len(my_incoming_pending)} awaiting your response</div>
         </div>
         """, unsafe_allow_html=True)
 
-    strength_val = 100 if st.session_state.computed_matches is not None else 75
-    st.markdown(f"""
+    st.markdown("""
     <div class="rm-strength-card">
         <span style="font-size:0.68rem; font-weight:800; letter-spacing:0.1em; color:#94a3b8; text-transform:uppercase;">PROFILE STRENGTH</span>
         <div style="display:flex; align-items:baseline; gap:6px; margin-top:6px;">
-            <span style="font-size:2.1rem; font-weight:800; color:#ffffff;">{strength_val}</span>
+            <span style="font-size:2.1rem; font-weight:800; color:#ffffff;">100</span>
             <span style="font-size:0.85rem; color:#94a3b8;">/100</span>
         </div>
         <div class="rm-progress-track">
-            <div class="rm-progress-fill" style="width: {strength_val}%;"></div>
+            <div class="rm-progress-fill" style="width: 100%;"></div>
         </div>
         <p style="font-size:0.8rem; color:#cbd5e1; margin:0;">
-            Enter your Student ID and save your lifestyle routine in <strong>My profile</strong> to rank your top compatible roommates.
+            Your lifestyle preferences are active. To test receiving a request, sign out in the sidebar and sign in using the matched Student ID!
         </p>
     </div>
     """, unsafe_allow_html=True)
@@ -782,44 +1079,25 @@ if st.session_state.active_nav == "Overview":
     st.markdown("<div style='height: 16px;'></div>", unsafe_allow_html=True)
     b1, b2, _ = st.columns([1.4, 1.4, 3])
     with b1:
-        if st.button("Edit My Profile", type="primary"):
-            st.session_state.active_nav = "My profile"
+        if st.button("Explore Matches", key="ov_matches_btn", type="primary", use_container_width=True):
+            st.session_state.active_nav = "Matches"
             st.rerun()
     with b2:
-        if st.button("Explore Matches", type="secondary"):
-            st.session_state.active_nav = "Matches"
+        if st.button("Edit My Profile", key="ov_profile_btn", type="secondary", use_container_width=True):
+            st.session_state.active_nav = "My profile"
             st.rerun()
 
 # ============================================================================
-# 7. VIEW 2: MY PROFILE & PREFERENCES TAB
+# VIEW B: MY PROFILE TAB
 # ============================================================================
 elif st.session_state.active_nav == "My profile":
     st.markdown("""
     <div style="margin-bottom: 20px;">
         <span style="font-size: 0.72rem; font-weight: 800; color: #7c3aed; letter-spacing: 0.08em; text-transform: uppercase;">PROFILE & PREFERENCES</span>
         <h1 style="font-size: 1.85rem; font-weight: 800; color: #0f172a; margin: 4px 0 4px 0;">Make your matches more accurate</h1>
-        <p style="font-size: 0.84rem; color: #64748b; margin: 0;">Enter your Student ID and daily preferences below, then save to view your ranked matches.</p>
+        <p style="font-size: 0.84rem; color: #64748b; margin: 0;">Update your lifestyle preferences below and save to recalculate your roommate matches.</p>
     </div>
     """, unsafe_allow_html=True)
-
-    # Student ID identification bar inside My Profile
-    with st.container(border=True):
-        id_c1, id_c2 = st.columns([1.4, 2.6])
-        with id_c1:
-            uid_input = st.text_input(
-                "Your Student / User ID",
-                value=st.session_state.current_user_id,
-                placeholder="e.g. 1042"
-            )
-            st.session_state.current_user_id = uid_input.strip()
-        with id_c2:
-            st.markdown("""
-            <div style="padding-top: 22px; font-size: 0.8rem; color: #64748b;">
-                Your Student ID identifies you when sending connection requests so potential roommates know which student is reaching out.
-            </div>
-            """, unsafe_allow_html=True)
-
-    st.markdown("<div style='height: 10px;'></div>", unsafe_allow_html=True)
 
     saved = st.session_state.profile_inputs
     col1, col2 = st.columns(2, gap="large")
@@ -939,10 +1217,8 @@ elif st.session_state.active_nav == "My profile":
 
     st.markdown("<div style='height: 12px;'></div>", unsafe_allow_html=True)
 
-    if st.button("Save Preferences & Find Matches", type="primary"):
-        if not st.session_state.current_user_id:
-            st.error("Please enter your Student / User ID above so other students know who is connecting.")
-        elif budget_min > budget_max:
+    if st.button("Save Preferences & Find Matches", type="primary", use_container_width=True):
+        if budget_min > budget_max:
             st.error("Minimum budget cannot be greater than maximum budget.")
         else:
             updated_inputs = {
@@ -965,12 +1241,13 @@ elif st.session_state.active_nav == "My profile":
                 "room_type": room_type,
             }
             st.session_state.profile_inputs = updated_inputs
+            shared_store["accounts"].setdefault(my_uid, {"name": my_display_name, "password": ""})["profile"] = updated_inputs.copy()
             run_matching_engine(updated_inputs)
             st.session_state.active_nav = "Matches"
             st.rerun()
 
 # ============================================================================
-# 8. VIEW 3: MATCHES TAB (MATCHING REACT RECOMMENDATIONS TAB)
+# VIEW C: MATCHES TAB
 # ============================================================================
 elif st.session_state.active_nav == "Matches":
     if st.session_state.computed_matches is None:
@@ -1002,6 +1279,8 @@ elif st.session_state.active_nav == "Matches":
                 tier_label = "Low"
 
             student_id_str = str(row['user_id'])
+            target_acc = shared_store["accounts"].get(student_id_str)
+            target_name = target_acc["name"] if target_acc else f"Student #{student_id_str}"
             initials = student_id_str[-2:].upper() if len(student_id_str) >= 2 else "ST"
             gender_label = str(row['gender']).replace('_', ' ').title()
             room_label = str(row['room_type_preference']).replace('_', ' ').title()
@@ -1048,7 +1327,8 @@ elif st.session_state.active_nav == "Matches":
                 f'<div class="rm-avatar">{html.escape(initials)}</div>'
                 f'<div>'
                 f'<div class="rm-student-name">'
-                f'Student #{html.escape(student_id_str)} '
+                f'{html.escape(target_name)} '
+                f'<span class="rm-meta-pill">ID #{html.escape(student_id_str)}</span> '
                 f'<span class="rm-meta-pill">{html.escape(gender_label)}</span> '
                 f'<span class="rm-meta-pill">{html.escape(room_label)}</span>'
                 f'</div>'
@@ -1073,196 +1353,205 @@ elif st.session_state.active_nav == "Matches":
             )
             st.markdown(card_html, unsafe_allow_html=True)
 
-            # Interactive Connect & Consent Action Bar under each match card
-            conn_state = st.session_state.connections.get(student_id_str)
-            act_col1, act_col2, _ = st.columns([1.8, 1.9, 3.3])
+            # Find existing request between my_uid and student_id_str in shared_store
+            existing_req = next(
+                (
+                    r for r in shared_store["requests"]
+                    if (str(r["sender_id"]) == my_uid and str(r["receiver_id"]) == student_id_str)
+                    or (str(r["sender_id"]) == student_id_str and str(r["receiver_id"]) == my_uid)
+                ),
+                None
+            )
 
-            if conn_state is None:
-                with act_col1:
-                    if st.button("Request conversation", key=f"req_{student_id_str}_{idx}", type="secondary"):
-                        if not st.session_state.current_user_id:
-                            st.warning("Please enter your Student ID in the sidebar before sending a request.")
-                        else:
-                            st.session_state.connections[student_id_str] = {
-                                "status": "pending",
-                                "sender_id": st.session_state.current_user_id,
-                                "student": {
-                                    "id": student_id_str,
-                                    "initials": initials,
-                                    "location": loc_label,
-                                    "room": room_label,
-                                    "score": match_percentage,
-                                    "shared": row["matching_items"]
-                                }
-                            }
+            act_c1, act_c2, _ = st.columns([2.0, 2.0, 3.0])
+            if existing_req is None:
+                with act_c1:
+                    if st.button("Request conversation", key=f"req_{student_id_str}_{idx}", type="primary", use_container_width=True):
+                        new_req_id = f"{my_uid}__{student_id_str}"
+                        shared_store["requests"].append({
+                            "id": new_req_id,
+                            "sender_id": my_uid,
+                            "sender_name": my_display_name,
+                            "receiver_id": student_id_str,
+                            "receiver_name": target_name,
+                            "score": match_percentage,
+                            "location": loc_label,
+                            "room": room_label,
+                            "status": "pending",
+                            "created_at": datetime.datetime.now().strftime("%I:%M %p")
+                        })
+                        st.rerun()
+            elif existing_req["status"] == "pending":
+                if str(existing_req["sender_id"]) == my_uid:
+                    with act_c1:
+                        st.markdown(
+                            f'<div style="padding: 9px 14px; background:#fefce8; border:1px solid #fef08a; border-radius:12px; color:#854d0e; font-size:0.76rem; font-weight:700; text-align:center;">Request Sent — Awaiting ID #{html.escape(student_id_str)}</div>',
+                            unsafe_allow_html=True
+                        )
+                else:
+                    with act_c1:
+                        if st.button("Accept Request", key=f"acc_card_{existing_req['id']}", type="primary", use_container_width=True):
+                            existing_req["status"] = "accepted"
+                            st.session_state.active_request_id = existing_req["id"]
+                            st.session_state.active_nav = "Messages"
                             st.rerun()
-            elif conn_state["status"] == "pending":
-                with act_col1:
+                    with act_c2:
+                        if st.button("Decline", key=f"dec_card_{existing_req['id']}", type="secondary", use_container_width=True):
+                            existing_req["status"] = "declined"
+                            st.rerun()
+            elif existing_req["status"] == "accepted":
+                with act_c1:
+                    if st.button("Open conversation", key=f"open_chat_{existing_req['id']}", type="primary", use_container_width=True):
+                        st.session_state.active_request_id = existing_req["id"]
+                        st.session_state.active_nav = "Messages"
+                        st.rerun()
+                with act_c2:
                     st.markdown(
-                        f'<div style="padding: 8px 14px; background:#fefce8; border:1px solid #fef08a; border-radius:12px; color:#854d0e; font-size:0.76rem; font-weight:700; text-align:center;">Request Sent from #{html.escape(conn_state.get("sender_id", ""))}</div>',
+                        '<div style="padding: 9px 14px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px; color:#166534; font-size:0.78rem; font-weight:700; text-align:center;">Connected</div>',
                         unsafe_allow_html=True
                     )
-                with act_col2:
-                    if st.button("Accept & Open Chat", key=f"acc_{student_id_str}_{idx}", type="secondary"):
-                        st.session_state.connections[student_id_str]["status"] = "accepted"
-                        st.session_state.active_chat_id = student_id_str
-                        if student_id_str not in st.session_state.chat_threads:
-                            top_shared = ", ".join(row["matching_items"][:2]).lower() if row["matching_items"] else "daily routines"
-                            now_str = datetime.datetime.now().strftime("%I:%M %p")
-                            sender_label = f"Student #{st.session_state.current_user_id}" if st.session_state.current_user_id else "there"
-                            st.session_state.chat_threads[student_id_str] = [
-                                {
-                                    "sender": "them",
-                                    "text": f"Hi {sender_label}! Thanks for connecting — I saw we matched at {match_percentage}% and align on {top_shared}. Are you still looking around {loc_label}?",
-                                    "time": now_str
-                                }
-                            ]
-                        st.session_state.active_nav = "Messages"
-                        st.rerun()
-            elif conn_state["status"] == "accepted":
-                with act_col1:
-                    if st.button("Open conversation", key=f"chat_{student_id_str}_{idx}", type="secondary"):
-                        st.session_state.active_chat_id = student_id_str
-                        st.session_state.active_nav = "Messages"
-                        st.rerun()
-                with act_col2:
+            elif existing_req["status"] == "declined":
+                with act_c1:
                     st.markdown(
-                        '<div style="padding: 8px 14px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px; color:#166534; font-size:0.78rem; font-weight:700; text-align:center;">Connected</div>',
+                        '<div style="padding: 9px 14px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; color:#94a3b8; font-size:0.76rem; font-weight:700; text-align:center;">Request Declined</div>',
                         unsafe_allow_html=True
                     )
 
             st.markdown("<div style='height: 6px;'></div>", unsafe_allow_html=True)
 
 # ============================================================================
-# 9. VIEW 4: MESSAGES TAB (MATCHING REACT CONVERSATIONS WORKSPACE)
+# VIEW D: MESSAGES TAB (CONSENT-BASED TWO-SIDED MESSAGING)
 # ============================================================================
 elif st.session_state.active_nav == "Messages":
     st.markdown("""
     <div style="margin-bottom: 18px;">
         <span style="font-size: 0.72rem; font-weight: 800; color: #7c3aed; letter-spacing: 0.08em; text-transform: uppercase;">MESSAGES</span>
         <h1 style="font-size: 1.85rem; font-weight: 800; color: #0f172a; margin: 4px 0 4px 0;">Your conversations</h1>
-        <p style="font-size: 0.84rem; color: #64748b; margin: 0;">Messaging opens once a conversation request is accepted by both students.</p>
+        <p style="font-size: 0.84rem; color: #64748b; margin: 0;">When a student logs in with their User ID, they can accept or decline incoming requests and reply directly.</p>
     </div>
     """, unsafe_allow_html=True)
 
-    if not st.session_state.connections:
+    if not my_all_requests:
         with st.container(border=True):
             st.markdown("""
             <div style="padding: 48px 20px; text-align: center;">
                 <div style="font-size: 0.95rem; font-weight: 700; color: #1e293b; margin-bottom: 6px;">No conversations yet</div>
-                <div style="font-size: 0.82rem; color: #64748b;">Go to <strong>Matches</strong> and click <strong>Request conversation</strong> to connect with one or more compatible roommates.</div>
+                <div style="font-size: 0.82rem; color: #64748b;">Go to <strong>Matches</strong> and click <strong>Request conversation</strong> to connect with a roommate.</div>
             </div>
             """, unsafe_allow_html=True)
     else:
-        list_col, chat_col = st.columns([1.2, 2.3], gap="large")
+        list_col, chat_col = st.columns([1.25, 2.3], gap="large")
 
         with list_col:
             with st.container(border=True):
                 st.markdown(f"""
                 <div class="rm-section-header">
                     <div class="rm-section-icon">{ICONS['message']}</div>
-                    <h3 class="rm-section-title">Connections ({len(st.session_state.connections)})</h3>
+                    <h3 class="rm-section-title">Requests & Chats ({len(my_all_requests)})</h3>
                 </div>
                 """, unsafe_allow_html=True)
 
-                for cid, cdata in st.session_state.connections.items():
-                    s_info = cdata["student"]
-                    status_badge = "Connected" if cdata["status"] == "accepted" else "Pending"
-                    btn_label = f"Student #{cid} ({s_info['score']}%) — {status_badge}"
-                    if st.button(btn_label, key=f"select_thread_{cid}", use_container_width=True):
-                        st.session_state.active_chat_id = cid
+                for req in my_all_requests:
+                    is_incoming = str(req["receiver_id"]) == my_uid
+                    partner_id = str(req["sender_id"]) if is_incoming else str(req["receiver_id"])
+                    partner_name = req["sender_name"] if is_incoming else req["receiver_name"]
+
+                    if req["status"] == "pending":
+                        status_tag = "Incoming Request" if is_incoming else "Sent (Pending)"
+                    else:
+                        status_tag = "Connected"
+
+                    btn_label = f"{partner_name} (#{partner_id}) — {status_tag}"
+                    if st.button(btn_label, key=f"sel_req_{req['id']}", use_container_width=True):
+                        st.session_state.active_request_id = req["id"]
                         st.rerun()
 
         with chat_col:
-            active_id = st.session_state.active_chat_id
-            if not active_id and st.session_state.connections:
-                active_id = next(iter(st.session_state.connections))
-                st.session_state.active_chat_id = active_id
+            active_req_id = st.session_state.active_request_id
+            active_req = next((r for r in my_all_requests if r["id"] == active_req_id), my_all_requests[0])
+            st.session_state.active_request_id = active_req["id"]
 
-            if active_id and active_id in st.session_state.connections:
-                active_conn = st.session_state.connections[active_id]
-                s_info = active_conn["student"]
-                sender_id_label = active_conn.get("sender_id") or st.session_state.current_user_id or "You"
+            is_incoming = str(active_req["receiver_id"]) == my_uid
+            partner_id = str(active_req["sender_id"]) if is_incoming else str(active_req["receiver_id"])
+            partner_name = active_req["sender_name"] if is_incoming else active_req["receiver_name"]
+            partner_initials = partner_id[-2:].upper() if len(partner_id) >= 2 else "ST"
 
-                with st.container(border=True):
+            with st.container(border=True):
+                st.markdown(
+                    f'<div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid #f1f5f9; margin-bottom:14px;">'
+                    f'<div style="display:flex; align-items:center; gap:12px;">'
+                    f'<div class="rm-avatar" style="width:42px; height:42px; font-size:0.85rem;">{html.escape(partner_initials)}</div>'
+                    f'<div>'
+                    f'<div style="font-weight:800; font-size:0.98rem; color:#0f172a;">{html.escape(partner_name)} (ID #{html.escape(partner_id)})</div>'
+                    f'<div style="font-size:0.75rem; color:#64748b;">{html.escape(active_req["location"])} • {html.escape(active_req["room"])}</div>'
+                    f'</div>'
+                    f'</div>'
+                    f'<span style="background:#f5f3ff; color:#7c3aed; font-weight:700; font-size:0.72rem; padding:4px 10px; border-radius:9999px;">{active_req["score"]}% Match</span>'
+                    f'</div>',
+                    unsafe_allow_html=True
+                )
+
+                if active_req["status"] == "pending":
+                    if is_incoming:
+                        st.info(f"**{partner_name}** (Student ID #{partner_id}) wants to start a conversation with you. Accept below to unlock chat.")
+                        c1, c2 = st.columns(2)
+                        with c1:
+                            if st.button("Accept & Start Chat", key=f"msg_acc_{active_req['id']}", type="primary", use_container_width=True):
+                                active_req["status"] = "accepted"
+                                st.rerun()
+                        with c2:
+                            if st.button("Decline Request", key=f"msg_dec_{active_req['id']}", type="secondary", use_container_width=True):
+                                active_req["status"] = "declined"
+                                st.session_state.active_request_id = None
+                                st.rerun()
+                    else:
+                        st.warning(
+                            f"Your conversation request to **{partner_name}** (ID #{partner_id}) is pending. "
+                            f"When Student #{partner_id} logs in with their User ID, they will see this request and can accept or decline it."
+                        )
+                else:
+                    thread = shared_store["messages"].get(active_req["id"], [])
+                    bubbles_html = ""
+                    for msg in thread:
+                        safe_txt = html.escape(msg["text"])
+                        safe_time = html.escape(msg["time"])
+                        if str(msg["sender_id"]) == my_uid:
+                            bubbles_html += (
+                                f'<div class="rm-msg-row-me">'
+                                f'<div class="rm-bubble-me">{safe_txt}<div class="rm-msg-time">You (#{html.escape(my_uid)}) • {safe_time}</div></div>'
+                                f'</div>'
+                            )
+                        else:
+                            bubbles_html += (
+                                f'<div class="rm-msg-row-them">'
+                                f'<div class="rm-bubble-them">{safe_txt}<div class="rm-msg-time">{html.escape(partner_name)} (#{html.escape(partner_id)}) • {safe_time}</div></div>'
+                                f'</div>'
+                            )
+
+                    if not bubbles_html:
+                        bubbles_html = '<div style="text-align:center; color:#94a3b8; font-size:0.82rem; padding:28px 0;">Conversation accepted! Send a message below to introduce yourself.</div>'
+
                     st.markdown(
-                        f'<div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid #f1f5f9; margin-bottom:14px;">'
-                        f'<div style="display:flex; align-items:center; gap:12px;">'
-                        f'<div class="rm-avatar" style="width:42px; height:42px; font-size:0.85rem;">{html.escape(s_info["initials"])}</div>'
-                        f'<div>'
-                        f'<div style="font-weight:800; font-size:0.98rem; color:#0f172a;">Student #{html.escape(active_id)}</div>'
-                        f'<div style="font-size:0.75rem; color:#64748b;">{html.escape(s_info["location"])} • {html.escape(s_info["room"])}</div>'
-                        f'</div>'
-                        f'</div>'
-                        f'<span class="rm-nav-badge">{s_info["score"]}% Match</span>'
-                        f'</div>',
+                        f'<div style="max-height:320px; overflow-y:auto; padding:6px 4px 12px 4px;">{bubbles_html}</div>',
                         unsafe_allow_html=True
                     )
 
-                    if active_conn["status"] == "pending":
-                        st.info(f"Student #{sender_id_label} requested a conversation with Student #{active_id}. Accept below to unlock direct messaging.")
-                        c1, c2 = st.columns(2)
-                        with c1:
-                            if st.button("Accept & Start Chat", key=f"panel_acc_{active_id}", type="primary"):
-                                st.session_state.connections[active_id]["status"] = "accepted"
-                                if active_id not in st.session_state.chat_threads:
-                                    now_str = datetime.datetime.now().strftime("%I:%M %p")
-                                    st.session_state.chat_threads[active_id] = [
-                                        {
-                                            "sender": "them",
-                                            "text": f"Hi Student #{sender_id_label}! Glad we connected ({s_info['score']}% compatibility). Let's chat about housing near {s_info['location']}!",
-                                            "time": now_str
-                                        }
-                                    ]
-                                st.rerun()
-                        with c2:
-                            if st.button("Decline Request", key=f"panel_del_{active_id}", type="secondary"):
-                                del st.session_state.connections[active_id]
-                                st.session_state.active_chat_id = None
-                                st.rerun()
-                    else:
-                        thread = st.session_state.chat_threads.get(active_id, [])
-                        bubbles_html = ""
-                        for msg in thread:
-                            safe_txt = html.escape(msg["text"])
-                            safe_time = html.escape(msg["time"])
-                            if msg["sender"] == "me":
-                                bubbles_html += (
-                                    f'<div class="rm-msg-row-me">'
-                                    f'<div class="rm-bubble-me">{safe_txt}<div class="rm-msg-time">You (#{html.escape(sender_id_label)}) • {safe_time}</div></div>'
-                                    f'</div>'
-                                )
-                            else:
-                                bubbles_html += (
-                                    f'<div class="rm-msg-row-them">'
-                                    f'<div class="rm-bubble-them">{safe_txt}<div class="rm-msg-time">Student #{html.escape(active_id)} • {safe_time}</div></div>'
-                                    f'</div>'
-                                )
+                    with st.form(key=f"chat_form_{active_req['id']}", clear_on_submit=True):
+                        msg_col, send_col = st.columns([4.5, 1.2])
+                        with msg_col:
+                            outgoing_msg = st.text_input(
+                                "Message",
+                                placeholder=f"Write a message to {partner_name}...",
+                                label_visibility="collapsed"
+                            )
+                        with send_col:
+                            submitted = st.form_submit_button("Send", type="primary", use_container_width=True)
 
-                        if not bubbles_html:
-                            bubbles_html = '<div style="text-align:center; color:#94a3b8; font-size:0.8rem; padding:24px 0;">You are connected! Send a message below to introduce yourself.</div>'
-
-                        st.markdown(
-                            f'<div style="max-height:320px; overflow-y:auto; padding:6px 4px 12px 4px;">{bubbles_html}</div>',
-                            unsafe_allow_html=True
-                        )
-
-                        with st.form(key=f"chat_form_{active_id}", clear_on_submit=True):
-                            msg_col, send_col = st.columns([4.5, 1.2])
-                            with msg_col:
-                                outgoing_msg = st.text_input(
-                                    "Message",
-                                    placeholder=f"Write a message to Student #{active_id}...",
-                                    label_visibility="collapsed"
-                                )
-                            with send_col:
-                                submitted = st.form_submit_button("Send", type="primary")
-
-                            if submitted and outgoing_msg.strip():
-                                now_str = datetime.datetime.now().strftime("%I:%M %p")
-                                st.session_state.chat_threads.setdefault(active_id, []).append({
-                                    "sender": "me",
-                                    "text": outgoing_msg.strip(),
-                                    "time": now_str
-                                })
-                                st.rerun()
+                        if submitted and outgoing_msg.strip():
+                            now_str = datetime.datetime.now().strftime("%I:%M %p")
+                            shared_store["messages"].setdefault(active_req["id"], []).append({
+                                "sender_id": my_uid,
+                                "text": outgoing_msg.strip(),
+                                "time": now_str
+                            })
+                            st.rerun()
