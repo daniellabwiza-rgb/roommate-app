@@ -859,17 +859,17 @@ if st.session_state.current_user_id is None:
                 <span style="font-size:0.7rem; font-weight:800; color:#7c3aed; letter-spacing:0.08em; text-transform:uppercase;">STUDENT ACCESS</span>
                 <h2 style="font-size:1.65rem; font-weight:800; color:#0f172a; margin:4px 0 6px 0;">Sign in with your User ID</h2>
                 <p style="font-size:0.84rem; color:#64748b; margin-bottom:16px; line-height:1.5;">
-                    Enter your Student User ID from the dataset—no password needed. To respond to a request sent to a matched student, simply enter that student's User ID here.
+                    Enter your Student User ID 
                 </p>
                 """, unsafe_allow_html=True)
 
                 all_dataset_ids = df_students['user_id'].astype(str).tolist()
                 sample_ids = all_dataset_ids[:6]
-                st.caption(f"Example User IDs in dataset: {', '.join(sample_ids)}")
+                
 
                 with st.form("userid_signin_form"):
-                    login_uid = st.text_input("Student User ID", placeholder=f"e.g. {sample_ids[0] if sample_ids else '101'}")
-                    submitted_login = st.form_submit_button("Continue to Workspace", type="primary", use_container_width=True)
+                    login_uid = st.text_input("Student User ID", placeholder=f"Student ID")
+                    submitted_login = st.form_submit_button("Sign in", type="primary", use_container_width=True)
 
                     if submitted_login:
                         clean_uid = login_uid.strip()
